@@ -1,37 +1,618 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { ThemeProvider } from './context/ThemeContext';
-import Navigation from './components/Navigation';
-import ThemeSwitcher from './components/ThemeSwitcher';
-import Home from './pages/Home';
-import About from './pages/About';
-import Skills from './pages/Skills';
-import Projects from './pages/Projects';
-import Contact from './pages/Contact';
-import Education from './pages/Education';
-import Experience from './pages/Experience';
-import './App.css';
+import React, { useEffect, useState } from "react";
+import {
+  BrowserRouter,
+  Link,
+  NavLink,
+  Route,
+  Routes,
+  useLocation,
+} from "react-router-dom";
+import { portfolioConfig as profile } from "./config/portfolio";
+import "./App.css";
 
-function App() {
+const links = [
+  ["/", "Home"],
+  ["/about", "About"],
+  ["/projects", "Projects"],
+  ["/experience", "Experience"],
+  ["/education", "Education"],
+  ["/skills", "Skills"],
+];
+const github = "https://github.com/saurbh76623";
+const linkedin = "https://www.linkedin.com/in/saurabh-gupta-444324212/";
+function Arrow() {
+  return <span aria-hidden="true">↗</span>;
+}
+function ExternalLink({ href, children, className = "" }) {
   return (
-    <ThemeProvider>
-      <Router>
-        <div className="App">
-          <Navigation />
-          <ThemeSwitcher />
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/skills" element={<Skills />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/education" element={<Education />} />
-            <Route path="/experience" element={<Experience />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
-        </div>
-      </Router>
-    </ThemeProvider>
+    <a
+      href={href}
+      className={className}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {children}
+    </a>
   );
 }
 
+function Navigation() {
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  useEffect(() => {
+    setOpen(false);
+    window.scrollTo(0, 0);
+    document.title = `${pathname === "/" ? "Saurabh Gupta" : `${pathname.slice(1, 2).toUpperCase()}${pathname.slice(2)} · Saurabh Gupta`} | AI & Data`;
+  }, [pathname]);
+  return (
+    <header className="site-header">
+      <div className="nav-wrap">
+        <Link className="wordmark" to="/" aria-label="Saurabh Gupta home">
+          sg<span>.</span>
+        </Link>
+        <button
+          className="menu-toggle"
+          aria-expanded={open}
+          aria-controls="main-navigation"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "Close −" : "Menu +"}
+        </button>
+        <nav
+          id="main-navigation"
+          className={open ? "main-nav is-open" : "main-nav"}
+          aria-label="Main navigation"
+        >
+          {links.map(([to, label]) => (
+            <NavLink end to={to} key={to}>
+              {label}
+            </NavLink>
+          ))}
+          <NavLink to="/contact" className="nav-contact">
+            Let’s talk <Arrow />
+          </NavLink>
+        </nav>
+      </div>
+    </header>
+  );
+}
+function SectionHeading({ number, eyebrow, title, children }) {
+  const { pathname } = useLocation();
+  const Heading = pathname === "/" ? "h2" : "h1";
+  return (
+    <div className="section-heading">
+      <div>
+        <p className="eyebrow">
+          <span>{number} /</span> {eyebrow}
+        </p>
+        <Heading>{title}</Heading>
+      </div>
+      {children}
+    </div>
+  );
+}
+function Home() {
+  return (
+    <>
+      <section className="hero page-width">
+        <div className="hero-copy">
+          <p className="eyebrow">
+            <span className="status-dot" /> AI / MACHINE LEARNING / DATA
+          </p>
+          <h1>
+            Hi, I’m Saurabh.
+            <br />I turn data into
+            <br />
+            <em>possibilities.</em>
+          </h1>
+          <p className="hero-description">{profile.summary}</p>
+          <div className="hero-actions">
+            <Link to="/projects" className="button button-dark">
+              Explore my work <Arrow />
+            </Link>
+            <Link to="/contact" className="text-link">
+              Get in touch <Arrow />
+            </Link>
+          </div>
+          <div className="hero-note">
+            <span className="small-label">BASED IN</span>
+            <span>{profile.location}</span>
+            <span className="note-divider" />
+            <ExternalLink href={github}>
+              GitHub <Arrow />
+            </ExternalLink>
+            <ExternalLink href={linkedin}>
+              LinkedIn <Arrow />
+            </ExternalLink>
+          </div>
+        </div>
+        <div className="portrait-composition">
+          <div className="portrait-frame">
+            <img
+              src="/portrait.png"
+              alt="Saurabh Gupta wearing glasses and white headphones"
+              width="1302"
+              height="1276"
+              fetchPriority="high"
+            />
+          </div>
+          <div className="portrait-label">
+            <span className="status-dot" />
+            <span>Curious mind. Practical solutions.</span>
+          </div>
+          <div className="portrait-caption">
+            <span>SAURABH GUPTA</span>
+            <span>AI/ML ENGINEER</span>
+          </div>
+        </div>
+      </section>
+      <div className="expertise-strip">
+        <div className="page-width">
+          <span>Python</span>
+          <i>✳</i>
+          <span>Machine learning</span>
+          <i>✳</i>
+          <span>Generative AI</span>
+          <i>✳</i>
+          <span>Data analytics</span>
+          <i>✳</i>
+          <span>Full stack development</span>
+        </div>
+      </div>
+      <div className="page-width">
+        <Projects preview />
+        <About preview />
+        <Education preview />
+      </div>
+      <ContactBanner />
+    </>
+  );
+}
+function Projects({ preview = false }) {
+  return (
+    <section className="content-section">
+      <SectionHeading
+        number="01"
+        eyebrow="SELECTED WORK"
+        title={preview ? "Ideas, put into practice." : "Built with curiosity."}
+      >
+        {preview && (
+          <Link to="/projects" className="text-link">
+            All projects <Arrow />
+          </Link>
+        )}
+      </SectionHeading>
+      {!preview && (
+        <p className="section-intro">
+          A selection of my work across intelligent agents, machine learning,
+          and data analytics. Explore the code behind each project.
+        </p>
+      )}
+      <div className="project-grid">
+        {profile.projects.map((project, index) => (
+          <article className="project-card" key={project.title}>
+            <ExternalLink
+              href={project.link}
+              className={`project-art project-art-${index}`}
+            >
+              <span className="project-art-label">
+                {
+                  ["DATA / ANALYTICS", "AI / AUTOMATION", "ML / CLUSTERING"][
+                    index
+                  ]
+                }
+              </span>
+              <ProjectGraphic index={index} />
+              <span className="round-arrow">
+                <Arrow />
+              </span>
+            </ExternalLink>
+            <div className="project-meta">
+              <span>0{index + 1}</span>
+              <span>{project.period}</span>
+            </div>
+            <h3>
+              <ExternalLink href={project.link}>{project.title}</ExternalLink>
+            </h3>
+            <p>{project.description}</p>
+            <div className="tags">
+              {project.technologies.map((tech) => (
+                <span key={tech}>{tech}</span>
+              ))}
+            </div>
+            <ExternalLink
+              href={project.link}
+              className="text-link project-source"
+            >
+              View source <Arrow />
+            </ExternalLink>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+function ProjectGraphic({ index }) {
+  if (index === 0)
+    return (
+      <div className="dashboard-graphic" aria-hidden="true">
+        <div className="graphic-title">
+          Ride insights <span>↗</span>
+        </div>
+        <div className="chart-columns">
+          {[36, 65, 48, 85, 62, 100, 77].map((height, i) => (
+            <span key={i} style={{ height: `${height}%` }} />
+          ))}
+        </div>
+        <div className="chart-baseline">
+          BOOKINGS <span>REVENUE</span>
+        </div>
+      </div>
+    );
+  if (index === 1)
+    return (
+      <div className="agent-graphic" aria-hidden="true">
+        <span className="agent-node">Research</span>
+        <span className="agent-line">↓</span>
+        <span className="agent-core">✳</span>
+        <span className="agent-line">↓</span>
+        <span className="agent-node">Write & create</span>
+      </div>
+    );
+  return (
+    <div className="cluster-graphic" aria-hidden="true">
+      {Array.from({ length: 24 }, (_, i) => (
+        <span
+          key={i}
+          className={`cluster-dot group-${i % 3}`}
+          style={{
+            left: `${14 + ((i * 29) % 75)}%`,
+            top: `${16 + ((i * 17) % 70)}%`,
+          }}
+        />
+      ))}
+      <span className="cluster-axis">UNDERSTAND THE PATTERNS ↗</span>
+    </div>
+  );
+}
+function About({ preview = false }) {
+  return (
+    <section className="content-section about-section">
+      <SectionHeading
+        number="02"
+        eyebrow="A LITTLE ABOUT ME"
+        title="Engineering meets exploration."
+      />
+      <div className="about-layout">
+        <p className="about-statement">
+          A foundation in engineering.
+          <br />A fascination with <em>intelligence.</em>
+        </p>
+        <div>
+          <p>{profile.bio}</p>
+          <p>
+            My work connects Python, machine learning, and full stack
+            development—from understanding data to building applications people
+            can use.
+          </p>
+          {preview ? (
+            <Link to="/about" className="text-link">
+              More about my journey <Arrow />
+            </Link>
+          ) : (
+            <Link to="/experience" className="text-link">
+              Explore my experience <Arrow />
+            </Link>
+          )}
+        </div>
+      </div>
+      {!preview && (
+        <div className="about-details">
+          <div>
+            <span className="small-label">EDUCATION</span>
+            <h3>NITK Surathkal</h3>
+            <p>
+              {profile.education[0].field} · {profile.education[0].period}
+            </p>
+          </div>
+          <div>
+            <span className="small-label">FOCUS</span>
+            <h3>AI, data & useful software</h3>
+            <p>LLMs, conversational AI, machine learning, and analytics.</p>
+          </div>
+          <div>
+            <span className="small-label">CONNECT</span>
+            <h3>Let’s build something</h3>
+            <a href={`mailto:${profile.email}`}>{profile.email} ↗</a>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+function Education({ preview = false }) {
+  return (
+    <section className="content-section">
+      <SectionHeading
+        number="03"
+        eyebrow="EDUCATION & QUALIFICATIONS"
+        title="A foundation for what’s next."
+      >
+        {preview && (
+          <Link to="/education" className="text-link">
+            Education details <Arrow />
+          </Link>
+        )}
+      </SectionHeading>
+      <div className="education-list">
+        {(preview ? profile.education.slice(0, 1) : profile.education).map(
+          (edu, index) => (
+            <article className="education-row" key={edu.school}>
+              <div className="education-monogram">
+                {index === 0 ? "NITK" : "XII"}
+              </div>
+              <div className="education-main">
+                <p className="small-label">{edu.degree}</p>
+                <h3>{edu.school}</h3>
+                <p>{edu.field}</p>
+              </div>
+              <div className="education-result">
+                {edu.period && <span>{edu.period}</span>}
+                {edu.cgpa && (
+                  <strong>
+                    {edu.cgpa}
+                    <small> CGPA</small>
+                  </strong>
+                )}
+              </div>
+            </article>
+          ),
+        )}
+      </div>
+      {!preview && (
+        <div className="coursework">
+          <h3>Additional coursework</h3>
+          <div className="tags">
+            {profile.skills.Courses.map((course) => (
+              <span key={course}>{course}</span>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+function Experience() {
+  return (
+    <section className="content-section">
+      <SectionHeading
+        number="04"
+        eyebrow="EXPERIENCE & ACHIEVEMENTS"
+        title="Learning by building."
+      />
+      <div className="experience-list">
+        {profile.experience.map((exp, index) => (
+          <article className="experience-row" key={exp.company}>
+            <div className="experience-date">
+              <span className="small-label">0{index + 1}</span>
+              <p>{exp.period}</p>
+              <span>{exp.location}</span>
+            </div>
+            <div>
+              <p className="small-label">{exp.company}</p>
+              <h3>{exp.position}</h3>
+              <ul>
+                {exp.responsibilities.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+function Skills() {
+  return (
+    <section className="content-section">
+      <SectionHeading
+        number="05"
+        eyebrow="TOOLS OF THE TRADE"
+        title="The toolkit behind the work."
+      />
+      <p className="section-intro">
+        The languages, frameworks, and tools I use to explore data and build
+        applications.
+      </p>
+      <div className="skills-grid">
+        {Object.entries(profile.skills)
+          .filter(([name]) => name !== "Courses")
+          .map(([name, skills], i) => (
+            <article className="skill-group" key={name}>
+              <span className="small-label">0{i + 1}</span>
+              <h3>{name}</h3>
+              <div className="tags">
+                {skills.map((skill) => (
+                  <span key={skill}>{skill}</span>
+                ))}
+              </div>
+            </article>
+          ))}
+      </div>
+    </section>
+  );
+}
+function ContactBanner() {
+  return (
+    <section className="contact-banner">
+      <div className="page-width">
+        <p className="eyebrow">HAVE SOMETHING IN MIND?</p>
+        <h2>
+          Let’s make it <em>happen.</em>
+        </h2>
+        <Link to="/contact" className="button button-dark">
+          Start a conversation <Arrow />
+        </Link>
+      </div>
+    </section>
+  );
+}
+function Contact() {
+  const [draft, setDraft] = useState({ name: "", email: "", message: "" });
+  const [opened, setOpened] = useState(false);
+  function submit(event) {
+    event.preventDefault();
+    const subject = encodeURIComponent(`Portfolio enquiry from ${draft.name}`);
+    const body = encodeURIComponent(
+      `${draft.message}\n\nFrom: ${draft.name}\nReply to: ${draft.email}`,
+    );
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    setOpened(true);
+  }
+  return (
+    <section className="content-section">
+      <SectionHeading
+        number="06"
+        eyebrow="GET IN TOUCH"
+        title="Good things start with a hello."
+      />
+      <div className="contact-layout">
+        <div>
+          <p className="section-intro">
+            Have an opportunity, an idea, or a question about my work? I’d love
+            to hear from you.
+          </p>
+          <div className="contact-detail">
+            <span className="small-label">EMAIL</span>
+            <a href={`mailto:${profile.email}`}>{profile.email} ↗</a>
+          </div>
+          <div className="contact-detail">
+            <span className="small-label">PHONE</span>
+            <a href={`tel:${profile.phone}`}>{profile.phone}</a>
+          </div>
+          <div className="contact-detail">
+            <span className="small-label">LOCATION</span>
+            <span>{profile.location}</span>
+          </div>
+          <div className="social-links">
+            <ExternalLink href={github}>GitHub ↗</ExternalLink>
+            <ExternalLink href={linkedin}>LinkedIn ↗</ExternalLink>
+          </div>
+        </div>
+        <form className="contact-form" onSubmit={submit}>
+          <label htmlFor="name">Your name</label>
+          <input
+            id="name"
+            name="name"
+            autoComplete="name"
+            required
+            value={draft.name}
+            onChange={(e) => setDraft({ ...draft, name: e.target.value })}
+            placeholder="How should I call you?"
+          />
+          <label htmlFor="email">Email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            value={draft.email}
+            onChange={(e) => setDraft({ ...draft, email: e.target.value })}
+            placeholder="you@example.com"
+          />
+          <label htmlFor="message">What’s on your mind?</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            required
+            value={draft.message}
+            onChange={(e) => setDraft({ ...draft, message: e.target.value })}
+            placeholder="Tell me a little about your idea…"
+          />
+          <p className="form-note">
+            This opens a draft in your email app. Review it and press send
+            there.
+          </p>
+          <button type="submit" className="button button-dark">
+            Open email draft <Arrow />
+          </button>
+          {opened && (
+            <p role="status" className="form-note">
+              Your email app was requested. If it didn’t open, email me directly
+              at <a href={`mailto:${profile.email}`}>{profile.email}</a>.
+            </p>
+          )}
+        </form>
+      </div>
+    </section>
+  );
+}
+function NotFound() {
+  return (
+    <section className="content-section">
+      <p className="eyebrow">404 / PAGE NOT FOUND</p>
+      <h1>Let’s get you back.</h1>
+      <Link className="button button-dark" to="/">
+        Back to home <Arrow />
+      </Link>
+    </section>
+  );
+}
+function Footer() {
+  return (
+    <footer className="site-footer page-width">
+      <Link to="/" className="wordmark">
+        sg<span>.</span>
+      </Link>
+      <p>© {new Date().getFullYear()} Saurabh Gupta</p>
+      <div>
+        <ExternalLink href={github}>GitHub ↗</ExternalLink>
+        <a href={`mailto:${profile.email}`}>Say hello ↗</a>
+      </div>
+    </footer>
+  );
+}
+function App() {
+  return (
+    <BrowserRouter>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Navigation />
+      <main id="main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          {[
+            ["about", <About />],
+            ["projects", <Projects />],
+            ["education", <Education />],
+            ["experience", <Experience />],
+            ["skills", <Skills />],
+            ["contact", <Contact />],
+          ].map(([path, element]) => (
+            <Route
+              key={path}
+              path={`/${path}`}
+              element={
+                <div className="page-width interior-page">{element}</div>
+              }
+            />
+          ))}
+          <Route
+            path="*"
+            element={
+              <div className="page-width">
+                <NotFound />
+              </div>
+            }
+          />
+        </Routes>
+      </main>
+      <Footer />
+    </BrowserRouter>
+  );
+}
 export default App;
