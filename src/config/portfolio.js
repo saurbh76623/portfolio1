@@ -25,6 +25,8 @@ export const portfolioConfig = {
       monogram: "XII",
       degree: "Class XII",
       field: "Central Board of Secondary Education",
+      percentage: "71%",
+      resultLabel: "Class XII result",
       period: "",
     },
     {
@@ -32,6 +34,8 @@ export const portfolioConfig = {
       monogram: "I–X",
       degree: "Classes I–X",
       field: "Dehri-on-Sone, Bihar",
+      percentage: "82%",
+      resultLabel: "Class X result",
       period: "",
     },
   ],

@@ -487,7 +487,7 @@ function Education({ preview = false }) {
                 <h3>{edu.school}</h3>
                 <p>{edu.field}</p>
               </div>
-              {(edu.period || edu.cgpa) && (
+              {(edu.period || edu.cgpa || edu.percentage) && (
                 <div className="education-result">
                   {edu.period && <span>{edu.period}</span>}
                   {edu.cgpa && (
@@ -495,6 +495,12 @@ function Education({ preview = false }) {
                       {edu.cgpa}
                       <small> CGPA</small>
                     </strong>
+                  )}
+                  {edu.percentage && (
+                    <>
+                      <span>{edu.resultLabel}</span>
+                      <strong>{edu.percentage}</strong>
+                    </>
                   )}
                 </div>
               )}

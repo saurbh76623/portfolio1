@@ -28,6 +28,8 @@ test("education route works directly and includes all qualifications", () => {
   expect(screen.getByText("Classes I–X")).toBeInTheDocument();
   expect(screen.getByText("DAV Public School")).toBeInTheDocument();
   expect(screen.getByText("Dehri-on-Sone, Bihar")).toBeInTheDocument();
+  expect(screen.getByText("71%")).toBeInTheDocument();
+  expect(screen.getByText("82%")).toBeInTheDocument();
   expect(screen.getByText("7.9")).toBeInTheDocument();
 });
 
