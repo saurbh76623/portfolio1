@@ -18,13 +18,16 @@ test("homepage shows the supplied photo, qualifications, and real project links"
   expect(screen.getAllByRole("link", { name: /view source/i })).toHaveLength(3);
 });
 
-test("education route works directly and includes both qualifications", () => {
+test("education route works directly and includes all qualifications", () => {
   window.history.replaceState({}, "", "/education");
   render(<App />);
   expect(
     screen.getByText("Bachelor of Technology (B.Tech.)"),
   ).toBeInTheDocument();
   expect(screen.getByText("Class XII")).toBeInTheDocument();
+  expect(screen.getByText("Classes I–X")).toBeInTheDocument();
+  expect(screen.getByText("DAV Public School")).toBeInTheDocument();
+  expect(screen.getByText("Dehri-on-Sone, Bihar")).toBeInTheDocument();
   expect(screen.getByText("7.9")).toBeInTheDocument();
 });
 

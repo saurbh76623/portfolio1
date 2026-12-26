@@ -14,6 +14,7 @@ export const portfolioConfig = {
   education: [
     {
       school: "National Institute of Technology, Karnataka, Surathkal",
+      monogram: "NITK",
       degree: "Bachelor of Technology (B.Tech.)",
       field: "Metallurgical and Materials Engineering",
       period: "2022 – 2026",
@@ -21,8 +22,16 @@ export const portfolioConfig = {
     },
     {
       school: "B L Indo Angalian public School, Aurangabad",
+      monogram: "XII",
       degree: "Class XII",
       field: "Central Board of Secondary Education",
+      period: "",
+    },
+    {
+      school: "DAV Public School",
+      monogram: "I–X",
+      degree: "Classes I–X",
+      field: "Dehri-on-Sone, Bihar",
       period: "",
     },
   ],

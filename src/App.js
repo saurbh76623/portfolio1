@@ -479,25 +479,25 @@ function Education({ preview = false }) {
       </SectionHeading>
       <div className="education-list">
         {(preview ? profile.education.slice(0, 1) : profile.education).map(
-          (edu, index) => (
+          (edu) => (
             <article className="education-row" key={edu.school}>
-              <div className="education-monogram">
-                {index === 0 ? "NITK" : "XII"}
-              </div>
+              <div className="education-monogram">{edu.monogram}</div>
               <div className="education-main">
                 <p className="small-label">{edu.degree}</p>
                 <h3>{edu.school}</h3>
                 <p>{edu.field}</p>
               </div>
-              <div className="education-result">
-                {edu.period && <span>{edu.period}</span>}
-                {edu.cgpa && (
-                  <strong>
-                    {edu.cgpa}
-                    <small> CGPA</small>
-                  </strong>
-                )}
-              </div>
+              {(edu.period || edu.cgpa) && (
+                <div className="education-result">
+                  {edu.period && <span>{edu.period}</span>}
+                  {edu.cgpa && (
+                    <strong>
+                      {edu.cgpa}
+                      <small> CGPA</small>
+                    </strong>
+                  )}
+                </div>
+              )}
             </article>
           ),
         )}
