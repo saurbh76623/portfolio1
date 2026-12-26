@@ -30,10 +30,21 @@ export const portfolioConfig = {
   // Experience
   experience: [
     {
-      company: "Engati Technology Private LTD",
-      position: "AI/ML Intern",
+      company: "Engati Technology",
+      position: "AI/ML",
+      employmentType: "Full-time",
       location: "Bangalore, India",
-      period: "January 2026 – Present",
+      period: "July 2026 – Present",
+      responsibilities: [
+        "Joined Engati Technology full-time after completing an AI/ML internship.",
+      ],
+    },
+    {
+      company: "Engati Technology",
+      position: "AI/ML Intern",
+      employmentType: "Internship",
+      location: "Bangalore, India",
+      period: "January 2026 – July 2026",
       responsibilities: [
         "Developed, deployed, and maintained AI chatbots on Engati across multiple domains (Travel, B2B, Marketplace), using conversation builder, data input, feedback nodes, carousels, and conditional logic.",
         "Integrated REST/JSON APIs and CRM systems, handled lead capture, live agent handover, troubleshooting, and optimization to deliver scalable, high-quality chatbot automation.",

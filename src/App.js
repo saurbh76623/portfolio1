@@ -23,6 +23,40 @@ const linkedin = "https://www.linkedin.com/in/saurabh-gupta-444324212/";
 function Arrow() {
   return <span aria-hidden="true">↗</span>;
 }
+function Icon({ type = "ai" }) {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {type === "data" ? (
+        <>
+          <path d="M5 5v22h23M10 21v-6m7 6V9m7 12V5" />
+          <path d="m8 10 8-5 8-2" opacity=".4" />
+        </>
+      ) : type === "code" ? (
+        <>
+          <rect x="3" y="5" width="26" height="22" rx="4" />
+          <path d="m12 12-4 4 4 4m8-8 4 4-4 4m-2-10-4 12" />
+        </>
+      ) : (
+        <>
+          <path d="m8 8 8 8m8-8-8 8m-8 8 8-8 8 8M8 8h16v16H8Z" opacity=".5" />
+          <circle cx="8" cy="8" r="3" />
+          <circle cx="24" cy="8" r="3" />
+          <circle cx="16" cy="16" r="3" />
+          <circle cx="8" cy="24" r="3" />
+          <circle cx="24" cy="24" r="3" />
+        </>
+      )}
+    </svg>
+  );
+}
 function ExternalLink({ href, children, className = "" }) {
   return (
     <a
@@ -47,8 +81,13 @@ function Navigation() {
   return (
     <header className="site-header">
       <div className="nav-wrap">
-        <Link className="wordmark" to="/" aria-label="Saurabh Gupta home">
-          sg<span>.</span>
+        <Link className="brand" to="/" aria-label="Saurabh Gupta home">
+          <span className="wordmark">
+            sg<span>.</span>
+          </span>
+          <span className="brand-label">
+            Saurabh Gupta<small>AI/ML ENGINEER</small>
+          </span>
         </Link>
         <button
           className="menu-toggle"
@@ -94,58 +133,95 @@ function SectionHeading({ number, eyebrow, title, children }) {
 function Home() {
   return (
     <>
-      <section className="hero page-width">
-        <div className="hero-copy">
-          <p className="eyebrow">
-            <span className="status-dot" /> AI / MACHINE LEARNING / DATA
-          </p>
-          <h1>
-            Hi, I’m Saurabh.
-            <br />I turn data into
-            <br />
-            <em>possibilities.</em>
-          </h1>
-          <p className="hero-description">{profile.summary}</p>
-          <div className="hero-actions">
-            <Link to="/projects" className="button button-dark">
-              Explore my work <Arrow />
-            </Link>
-            <Link to="/contact" className="text-link">
-              Get in touch <Arrow />
-            </Link>
-          </div>
-          <div className="hero-note">
-            <span className="small-label">BASED IN</span>
-            <span>{profile.location}</span>
-            <span className="note-divider" />
-            <ExternalLink href={github}>
-              GitHub <Arrow />
-            </ExternalLink>
-            <ExternalLink href={linkedin}>
-              LinkedIn <Arrow />
-            </ExternalLink>
-          </div>
+      <div className="hero-shell">
+        <div className="hero-network" aria-hidden="true">
+          <svg viewBox="0 0 800 700" fill="none">
+            <path d="M30 360 200 180 410 270 610 70 760 230 560 420 710 620 400 540 180 650 200 180M30 360 400 540 410 270 560 420 760 230M180 650 560 420 610 70" />
+            {[
+              [30, 360],
+              [200, 180],
+              [410, 270],
+              [610, 70],
+              [760, 230],
+              [560, 420],
+              [710, 620],
+              [400, 540],
+              [180, 650],
+            ].map(([cx, cy]) => (
+              <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="5" />
+            ))}
+          </svg>
         </div>
-        <div className="portrait-composition">
-          <div className="portrait-frame">
-            <img
-              src="/portrait.png"
-              alt="Saurabh Gupta wearing glasses and white headphones"
-              width="1302"
-              height="1276"
-              fetchPriority="high"
-            />
+        <section className="hero page-width">
+          <div className="hero-copy">
+            <p className="eyebrow">
+              <span className="status-dot" /> INTELLIGENT SYSTEMS. REAL
+              POSSIBILITIES.
+            </p>
+            <h1>
+              Hi, I’m Saurabh.
+              <br />I turn data into
+              <br />
+              <em>possibilities.</em>
+            </h1>
+            <p className="hero-description">{profile.summary}</p>
+            <div className="hero-actions">
+              <Link to="/projects" className="button button-dark">
+                Explore my work <Arrow />
+              </Link>
+              <Link to="/contact" className="text-link">
+                Get in touch <Arrow />
+              </Link>
+            </div>
+            <div className="hero-note">
+              <span className="small-label">BASED IN</span>
+              <span>{profile.location}</span>
+              <span className="note-divider" />
+              <ExternalLink href={github}>
+                GitHub <Arrow />
+              </ExternalLink>
+              <ExternalLink href={linkedin}>
+                LinkedIn <Arrow />
+              </ExternalLink>
+            </div>
           </div>
-          <div className="portrait-label">
-            <span className="status-dot" />
-            <span>Curious mind. Practical solutions.</span>
+          <div className="portrait-composition">
+            <div className="portrait-topline">
+              <span className="portrait-cross">+</span>
+              <span>ENGINEERING × INTELLIGENCE</span>
+              <span className="portrait-cross">+</span>
+            </div>
+            <div className="portrait-frame">
+              <img
+                src="/portrait.png"
+                alt="Saurabh Gupta wearing glasses and white headphones"
+                width="1302"
+                height="1276"
+                fetchPriority="high"
+              />
+            </div>
+            <div className="portrait-label">
+              <span className="portrait-label-icon">
+                <Icon />
+              </span>
+              <span>
+                <strong>Built with curiosity.</strong>
+                <small>Focused on practical impact.</small>
+              </span>
+            </div>
+            <div className="portrait-caption">
+              <span>SAURABH GUPTA</span>
+              <span>AI/ML ENGINEER</span>
+            </div>
           </div>
-          <div className="portrait-caption">
-            <span>SAURABH GUPTA</span>
-            <span>AI/ML ENGINEER</span>
-          </div>
+        </section>
+        <div className="hero-footer page-width">
+          <span>AI / DATA / DEVELOPMENT</span>
+          <a href="#expertise">
+            Explore what I do <span aria-hidden="true">↓</span>
+          </a>
         </div>
-      </section>
+      </div>
       <div className="expertise-strip">
         <div className="page-width">
           <span>Python</span>
@@ -160,6 +236,7 @@ function Home() {
         </div>
       </div>
       <div className="page-width">
+        <Capabilities />
         <Projects preview />
         <About preview />
         <Education preview />
@@ -168,9 +245,65 @@ function Home() {
     </>
   );
 }
+function Capabilities() {
+  const capabilities = [
+    {
+      type: "ai",
+      title: "Intelligent applications",
+      description:
+        "Conversational AI, LLM workflows, and multi-agent systems that connect ideas with useful applications.",
+      tags: ["Generative AI", "CrewAI", "LangChain"],
+    },
+    {
+      type: "data",
+      title: "Clarity through data",
+      description:
+        "From exploratory analysis to interactive dashboards—making patterns visible and insights easier to use.",
+      tags: ["Python", "SQL", "Power BI"],
+    },
+    {
+      type: "code",
+      title: "Ideas into interfaces",
+      description:
+        "Responsive frontends and API integrations that bring data and intelligent systems into everyday workflows.",
+      tags: ["React", "FastAPI", "REST APIs"],
+    },
+  ];
+  return (
+    <section id="expertise" className="content-section capability-section">
+      <div className="capability-heading">
+        <p className="eyebrow">THE INTERSECTION OF IDEAS & EXECUTION</p>
+        <h2>
+          Different disciplines.
+          <br />
+          <em>One practical mindset.</em>
+        </h2>
+        <p>
+          I bring engineering thinking to the way I explore data, build
+          intelligent systems, and develop software.
+        </p>
+      </div>
+      <div className="capability-grid">
+        {capabilities.map((item, index) => (
+          <article className="capability-card" key={item.type}>
+            <div className="capability-top">
+              <span className="capability-icon">
+                <Icon type={item.type} />
+              </span>
+              <span className="small-label">0{index + 1}</span>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <div className="capability-tools">{item.tags.join(" / ")}</div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
 function Projects({ preview = false }) {
   return (
-    <section className="content-section">
+    <section className="content-section projects-section">
       <SectionHeading
         number="01"
         eyebrow="SELECTED WORK"
@@ -394,13 +527,18 @@ function Experience() {
         {profile.experience.map((exp, index) => (
           <article className="experience-row" key={exp.company}>
             <div className="experience-date">
-              <span className="small-label">0{index + 1}</span>
+              <span className="experience-marker" aria-hidden="true">
+                <Icon type={index === 2 ? "code" : "ai"} />
+              </span>
               <p>{exp.period}</p>
               <span>{exp.location}</span>
             </div>
             <div>
               <p className="small-label">{exp.company}</p>
               <h3>{exp.position}</h3>
+              {exp.employmentType && (
+                <span className="employment-type">{exp.employmentType}</span>
+              )}
               <ul>
                 {exp.responsibilities.map((item) => (
                   <li key={item}>{item}</li>
@@ -430,7 +568,14 @@ function Skills() {
           .filter(([name]) => name !== "Courses")
           .map(([name, skills], i) => (
             <article className="skill-group" key={name}>
-              <span className="small-label">0{i + 1}</span>
+              <div className="skill-top">
+                <span className="capability-icon">
+                  <Icon
+                    type={i === 0 ? "data" : i === 1 || i === 3 ? "code" : "ai"}
+                  />
+                </span>
+                <span className="small-label">0{i + 1}</span>
+              </div>
               <h3>{name}</h3>
               <div className="tags">
                 {skills.map((skill) => (
@@ -446,6 +591,12 @@ function Skills() {
 function ContactBanner() {
   return (
     <section className="contact-banner">
+      <div className="contact-orbit" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <Icon />
+      </div>
       <div className="page-width">
         <p className="eyebrow">HAVE SOMETHING IN MIND?</p>
         <h2>
