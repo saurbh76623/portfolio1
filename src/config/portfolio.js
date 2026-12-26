@@ -17,7 +17,7 @@ export const portfolioConfig = {
       degree: "Bachelor of Technology (B.Tech.)",
       field: "Metallurgical and Materials Engineering",
       period: "2022 – 2026",
-      cgpa: "7.97",
+      cgpa: "7.9",
     },
     {
       school: "B L Indo Angalian public School, Aurangabad",

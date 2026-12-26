@@ -11,7 +11,7 @@ test("homepage shows the supplied photo, qualifications, and real project links"
   expect(
     screen.getByRole("img", { name: /saurabh gupta wearing glasses/i }),
   ).toHaveAttribute("src", "/portrait.png");
-  expect(screen.getByText("7.97")).toBeInTheDocument();
+  expect(screen.getByText("7.9")).toBeInTheDocument();
   expect(
     screen.getByRole("link", { name: "OLA Dashboard with SQL & Power BI" }),
   ).toHaveAttribute("href", "https://github.com/saurbh76623/Ola_Dashboard");
@@ -25,7 +25,7 @@ test("education route works directly and includes both qualifications", () => {
     screen.getByText("Bachelor of Technology (B.Tech.)"),
   ).toBeInTheDocument();
   expect(screen.getByText("Class XII")).toBeInTheDocument();
-  expect(screen.getByText("7.97")).toBeInTheDocument();
+  expect(screen.getByText("7.9")).toBeInTheDocument();
 });
 
 test("mobile navigation expands and closes after navigating", () => {
